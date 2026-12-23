@@ -119,13 +119,14 @@ export async function run(argv: string[], io: Io): Promise<number> {
     if (o.zip) await write('legible-files.zip', makeZip(result, platform, site.root));
     else {
       for (const f of result.files) await write(join('upload-to-your-site', f.path), f.text);
-      await write('READ-ME-FIRST.txt', installText(platform, site.root));
+      await write('READ-ME-FIRST.txt', installText(platform, site.root, result.llmsNote));
       if (result.snippet) await write('optional-head-snippet.txt', `${result.snippet}\n`);
     }
     if (!saved) await write('facts.json', `${JSON.stringify(facts, null, 2)}\n`);
 
     const say = o.json ? io.err : io.out;
     say(`\nFiles written to ${folder}`);
+    if (result.llmsNote) say(result.llmsNote);
     if (result.robotsNote) say(result.robotsNote);
     const still = health.botsKnown ? health.bots.filter((b) => !b.allowed && !unblock.includes(b.name)) : [];
     if (still.length && platform.ownRobots) say(`Still blocked, as your robots.txt asks: ${still.map((b) => b.name).join(', ')}. To let them in, add --unblock`);

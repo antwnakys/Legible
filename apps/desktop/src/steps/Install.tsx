@@ -24,6 +24,7 @@ export function InstallStep(p: Props) {
       <section class="card platform">
         <PlatformPicker platform={platform} detected={health.platform} setPlatform={p.setPlatform} />
       </section>
+      {output.llmsNote && <p class="note">{output.llmsNote}</p>}
       <ol class="install">
         {platform.steps(site.root).map((s) => {
           const file = s.file && output.files.find((f) => f.path === s.file);

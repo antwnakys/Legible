@@ -57,6 +57,11 @@ describe('generated files', () => {
     expect(file(out, 'robots.txt')).toBe('');
     expect(out.robotsNote).toContain('wiped out');
   });
+  it('warns before replacing an llms.txt the site already has', () => {
+    expect(make().llmsNote).toBe('');
+    const out = generate({ ...site, llms: { ...site.llms, state: 'found', text: '# Mine' } }, emptyFacts(), other);
+    expect(strFromU8(unzipSync(makeZip(out, other, site.root))['READ-ME-FIRST.txt'])).toContain('already has an llms.txt');
+  });
   it('never links to files a platform can’t host', () => {
     for (const p of PLATFORMS.filter((p) => !p.plainFiles)) {
       const out = make({ fullText: true, snippet: true }, p);

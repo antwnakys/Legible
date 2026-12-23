@@ -30,6 +30,8 @@ export interface Output {
   /** null when this site can't have, or doesn't need, a new robots.txt. */
   robotsDiff: DiffLine[] | null;
   robotsNote: string;
+  /** Set when the site already has an llms.txt that ours would replace. */
+  llmsNote: string;
   snippet: string;
   factsUrl: string;
 }
@@ -232,16 +234,17 @@ export function generate(site: Site, facts: Facts, platform: Platform, options: 
     files.push({ path: 'llms-full.txt', text: copyable(site).map(pageText).join('\n---\n\n'), about: 'The text of every page we read, in one file' }, ...copies);
   }
   const snippet = platform.plainFiles ? `<link rel="alternate" type="text/markdown" href="${esc(meta.mdUrl)}" title="${esc(meta.name)}: the facts">` : '';
-  return { files, robotsDiff, robotsNote, snippet: options.snippet ? snippet : '', factsUrl };
+  const llmsNote = site.llms.state === 'found' ? 'Your site already has an llms.txt. Adding this one replaces it, so compare the two first. If you prefer yours, keep it and leave ours out.' : '';
+  return { files, robotsDiff, robotsNote, llmsNote, snippet: options.snippet ? snippet : '', factsUrl };
 }
 
-export function installText(platform: Platform, root: string): string {
+export function installText(platform: Platform, root: string, llmsNote = ''): string {
   const steps = platform.steps(root).map((s, i) => {
     const todo = s.todo.map((t) => `   - ${t}`).join('\n');
     return `${i + 1}. ${s.title}${s.optional ? ' (optional)' : ''}\n${todo}${s.note ? `\n   Note: ${s.note}` : ''}`;
   });
   const help = platform.help.length ? `\n\nOfficial help:\n${platform.help.map((h) => `- ${h.label}: ${h.url}`).join('\n')}` : '';
-  return `HOW TO ADD THESE FILES TO YOUR SITE (${platform.name})\n\n${steps.join('\n\n')}${help}
+  return `HOW TO ADD THESE FILES TO YOUR SITE (${platform.name})\n\n${llmsNote ? `IMPORTANT: ${llmsNote}\n\n` : ''}${steps.join('\n\n')}${help}
 
 Good to know
 - These files hold the same facts your visitors see. Keep it that way: hidden text or
@@ -255,7 +258,7 @@ Made with Legible, by Antonis Sigalas. https://github.com/antwnakys/Legible
 }
 
 export function makeZip(output: Output, platform: Platform, root: string): Uint8Array {
-  const entries: Record<string, Uint8Array> = { 'READ-ME-FIRST.txt': strToU8(installText(platform, root)) };
+  const entries: Record<string, Uint8Array> = { 'READ-ME-FIRST.txt': strToU8(installText(platform, root, output.llmsNote)) };
   for (const f of output.files) entries[`upload-to-your-site/${f.path}`] = strToU8(f.text);
   if (output.snippet) {
     entries['optional-head-snippet.txt'] = strToU8(

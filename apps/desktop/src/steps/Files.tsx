@@ -73,6 +73,7 @@ export function FilesStep({ output, site, health, platform, options, setOptions 
           {file.path === 'robots.txt' && output.robotsDiff ? <Diff lines={output.robotsDiff} isNew={site.robots.state === 'missing'} /> : <pre tabIndex={0}>{file.text}</pre>}
         </section>
       </div>
+      {output.llmsNote && <p class="note">{output.llmsNote}</p>}
       {output.robotsNote && <p class="note">{output.robotsNote}</p>}
 
       <fieldset class="card">
