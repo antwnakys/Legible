@@ -1,0 +1,1 @@
+<link rel="alternate" type="text/markdown" href="https://oliveandfig.example/ai/index.md" title="Olive &amp; Fig: the facts">

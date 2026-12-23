@@ -1,0 +1,28 @@
+[package]
+name = "legible"
+version = "0.1.0"
+description = "Make your website easy for AI tools to read"
+authors = ["Antonis Sigalas"]
+license = "MIT"
+repository = "https://github.com/antwnakys/Legible"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+url = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-native-roots", "http2", "charset", "gzip", "brotli", "deflate", "json", "system-proxy"] }
+keyring = { version = "3", default-features = false, features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+opt-level = "s"

@@ -1,0 +1,55 @@
+name: Build apps
+# Builds the installers for every system. Used by "Tests" on each pull request and by "Release".
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Mac (Apple Silicon), os: macos-latest, target: aarch64-apple-darwin, bundle: dmg, file: Legible-mac-apple-silicon.dmg }
+          - { name: Mac (Intel), os: macos-latest, target: x86_64-apple-darwin, bundle: dmg, file: Legible-mac-intel.dmg }
+          - { name: Windows, os: windows-latest, target: x86_64-pc-windows-msvc, bundle: nsis, file: Legible-windows-setup.exe }
+          # The oldest supported Ubuntu, so the AppImage also runs on older systems.
+          - { name: Linux, os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, bundle: appimage, file: Legible-linux.AppImage }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - name: Linux build tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libdbus-1-dev patchelf
+      - name: Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.target }}
+      - run: npm ci
+      - name: Test the Rust code
+        if: matrix.target != 'x86_64-apple-darwin'
+        shell: bash
+        run: npm run build:ui && cd apps/desktop/src-tauri && cargo test --locked --target ${{ matrix.target }}
+      - name: Build the installer
+        run: npm run tauri -w legible-desktop -- build --ci --target ${{ matrix.target }} --bundles ${{ matrix.bundle }}
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+      - name: Give it a name that stays the same in every release
+        shell: bash
+        run: |
+          mkdir -p out
+          cp apps/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/${{ matrix.bundle }}/*.{dmg,exe,AppImage} out/ 2>/dev/null || true
+          test "$(ls out | wc -l)" -eq 1
+          mv out/* "out/tmp" && mv out/tmp "out/${{ matrix.file }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.file }}
+          path: out/${{ matrix.file }}
+          if-no-files-found: error
+          retention-days: 7

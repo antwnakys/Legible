@@ -1,0 +1,34 @@
+HOW TO ADD THESE FILES TO YOUR SITE (Another host, or not sure)
+
+1. Unzip the download
+   - Open the zip you downloaded. Inside is a folder called “upload-to-your-site”.
+   - You need what’s inside that folder, not the folder itself.
+
+2. Add the files to your site
+   - Sign in to your web hosting and open its File Manager (cPanel, Plesk and most hosts have one).
+   - Open the folder that holds your site, often called “public_html”, “www” or “htdocs”.
+   - Upload everything from “upload-to-your-site” there, keeping the “ai” folder as it is.
+
+3. Replace robots.txt last
+   - Keep a copy of your current robots.txt, if you have one.
+   - Put the new one in its place. It has all your old rules, plus the new lines.
+   Note: If you changed robots.txt after Legible read your site, run Legible again first so nothing is lost.
+
+4. Open the pages yourself
+   - Visit https://oliveandfig.example/llms.txt and https://oliveandfig.example/ai/ in your browser. You should see your facts.
+
+5. No File Manager? (optional)
+   - Your site may be on a website builder. Pick it from the list above, or send the zip to whoever looks after your site.
+
+6. Check that it worked
+   - Wait a few minutes, then press “Check again” in Legible.
+   Note: Some sites keep an old copy for a while. If nothing changed, clear your site’s cache or try again tomorrow.
+
+Good to know
+- These files hold the same facts your visitors see. Keep it that way: hidden text or
+  different facts for AI tools can get a site penalised by search engines.
+- Nobody can promise that an AI tool will mention or recommend you. These files only
+  make your site easier to read correctly.
+- When your prices, hours or services change, update these files too.
+
+Made with Legible, by Antonis Sigalas. https://github.com/antwnakys/Legible

@@ -1,0 +1,15 @@
+{
+  "name": "legible-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "demo": "vite --mode demo",
+    "build": "vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": { "@legible/core": "*", "@tauri-apps/api": "^2.13.0", "preact": "^11.3.0" },
+  "devDependencies": { "@tauri-apps/cli": "^2.13.1", "vite": "^8.4.5" }
+}

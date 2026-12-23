@@ -1,0 +1,28 @@
+# Olive & Fig
+User-agent: *
+Disallow: /staff/
+Disallow: /*?preview=
+
+# User-agent: GPTBot  (switched off with Legible, to let this crawler in)
+# User-agent: PerplexityBot  (switched off with Legible, to let this crawler in)
+# Disallow: /  (switched off with Legible, to let this crawler in)
+
+Sitemap: https://oliveandfig.example/sitemap.xml
+
+# --- Added by Legible: AI crawlers may read the public pages ---
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Disallow: /staff/
+Disallow: /*?preview=
+Allow: /
+# --- End of Legible section ---
+
+# Summary for AI tools: https://oliveandfig.example/llms.txt
+# Business facts: https://oliveandfig.example/ai/

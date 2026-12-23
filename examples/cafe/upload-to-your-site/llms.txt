@@ -1,0 +1,28 @@
+# Olive & Fig
+
+> A neighbourhood café by the harbour in Port Alba, serving breakfast, lunch and slow-roasted coffee.
+
+- Location: 12 Harbour Lane, Port Alba PA1 2FG
+- Area served: We deliver to offices across Port Alba and Eastquay on weekdays.
+- Email: hello@oliveandfig.example
+- Phone: +1 555 010 0142
+
+## Start here
+
+- [Business facts](https://oliveandfig.example/ai/): one plain page with everything important
+- [The same facts in Markdown](https://oliveandfig.example/ai/index.md)
+
+## Key pages
+
+- [Home](https://oliveandfig.example/)
+- [About us](https://oliveandfig.example/about): Who we are.
+- [Menu](https://oliveandfig.example/menu): Breakfast, lunch, coffee and cakes.
+- [Contact](https://oliveandfig.example/contact): Where we are and when we’re open.
+- [Book a table](https://oliveandfig.example/book): Book online.
+- [Questions](https://oliveandfig.example/faq): Dogs, wifi, allergies and parking.
+
+## Optional
+
+- [Full text of the site](https://oliveandfig.example/llms-full.txt)
+- [Instagram](https://www.instagram.com/oliveandfig.example)
+- [Facebook](https://www.facebook.com/oliveandfig.example)
