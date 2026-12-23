@@ -1,0 +1,65 @@
+name: Release
+# Run it from the Actions tab. It builds everything and prepares a DRAFT release:
+# nobody sees it until you press "Publish release".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check
+      - id: version
+        run: echo "version=$(node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Stop if this version is already out
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.version.outputs.version }}
+        run: |
+          if [ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null)" = "false" ]; then
+            echo "::error::$TAG is already released. Raise the version first: see CONTRIBUTING.md"
+            exit 1
+          fi
+
+  apps:
+    needs: test
+    uses: ./.github/workflows/build.yml
+
+  draft:
+    needs: [test, apps]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.test.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: files, merge-multiple: true }
+      - name: Prepare the draft
+        run: |
+          (cd files && sha256sum * > SHA256SUMS.txt)
+          awk -v v="${TAG#v}" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          cat >> notes.md <<'NOTES'
+
+          ### Which file do I need?
+          - **Mac with Apple Silicon** (M1 or newer): `Legible-mac-apple-silicon.dmg`
+          - **Mac with Intel**: `Legible-mac-intel.dmg`
+          - **Windows**: `Legible-windows-setup.exe`
+          - **Linux**: `Legible-linux.AppImage`
+
+          The first time you open it, your computer will show a warning. [Here's what to do](https://github.com/antwnakys/Legible#opening-it-the-first-time).
+          NOTES
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" files/* --draft --target "$GITHUB_SHA" --title "Legible ${TAG#v}" --notes-file notes.md

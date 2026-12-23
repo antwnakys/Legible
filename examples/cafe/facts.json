@@ -1,0 +1,162 @@
+{
+  "name": {
+    "value": "Olive & Fig",
+    "source": "https://oliveandfig.example/",
+    "origin": "site"
+  },
+  "description": {
+    "value": "A neighbourhood café by the harbour in Port Alba, serving breakfast, lunch and slow-roasted coffee.",
+    "source": "https://oliveandfig.example/",
+    "origin": "site"
+  },
+  "location": {
+    "value": "12 Harbour Lane, Port Alba PA1 2FG",
+    "source": "https://oliveandfig.example/contact",
+    "origin": "site"
+  },
+  "area": {
+    "value": "We deliver to offices across Port Alba and Eastquay on weekdays.",
+    "source": "https://oliveandfig.example/about",
+    "origin": "site"
+  },
+  "audience": {
+    "value": "Our corner table is perfect for families, remote workers and anyone who misses the last ferry.",
+    "source": "https://oliveandfig.example/",
+    "origin": "site"
+  },
+  "hours": {
+    "value": "Monday: Closed\nTuesday to Friday: 07:30–16:00\nSaturday and Sunday: 08:30–17:00",
+    "source": "https://oliveandfig.example/contact",
+    "origin": "site"
+  },
+  "pricing": {
+    "value": "Children’s portions are $2 less.",
+    "source": "https://oliveandfig.example/menu",
+    "origin": "site"
+  },
+  "booking": {
+    "value": "Book a table: https://oliveandfig.example/book",
+    "source": "https://oliveandfig.example/",
+    "origin": "site"
+  },
+  "email": {
+    "value": "hello@oliveandfig.example",
+    "source": "https://oliveandfig.example/contact",
+    "origin": "site"
+  },
+  "phone": {
+    "value": "+1 555 010 0142",
+    "source": "https://oliveandfig.example/",
+    "origin": "site"
+  },
+  "services": [
+    {
+      "title": "Flat white",
+      "detail": "$3.80",
+      "source": "https://oliveandfig.example/menu",
+      "origin": "site"
+    },
+    {
+      "title": "Filter coffee",
+      "detail": "$3.20",
+      "source": "https://oliveandfig.example/menu",
+      "origin": "site"
+    },
+    {
+      "title": "Figs on toast with ricotta",
+      "detail": "$8.50",
+      "source": "https://oliveandfig.example/menu",
+      "origin": "site"
+    },
+    {
+      "title": "Harbour breakfast (eggs, beans, sourdough)",
+      "detail": "$11.00",
+      "source": "https://oliveandfig.example/menu",
+      "origin": "site"
+    },
+    {
+      "title": "Soup of the day with bread",
+      "detail": "$7.50",
+      "source": "https://oliveandfig.example/menu",
+      "origin": "site"
+    },
+    {
+      "title": "Olive and feta tart",
+      "detail": "$9.00",
+      "source": "https://oliveandfig.example/menu",
+      "origin": "site"
+    }
+  ],
+  "faq": [
+    {
+      "title": "Are dogs welcome?",
+      "detail": "Yes, inside and out.",
+      "source": "https://oliveandfig.example/faq",
+      "origin": "site"
+    },
+    {
+      "title": "Do you have gluten-free options?",
+      "detail": "Yes. The soup and the fig toast can both be made gluten-free.",
+      "source": "https://oliveandfig.example/faq",
+      "origin": "site"
+    },
+    {
+      "title": "Is there parking?",
+      "detail": "There is a public car park behind the fish market, two minutes away.",
+      "source": "https://oliveandfig.example/faq",
+      "origin": "site"
+    }
+  ],
+  "social": [
+    {
+      "title": "Instagram",
+      "detail": "https://www.instagram.com/oliveandfig.example",
+      "source": "https://oliveandfig.example/",
+      "origin": "site"
+    },
+    {
+      "title": "Facebook",
+      "detail": "https://www.facebook.com/oliveandfig.example",
+      "source": "https://oliveandfig.example/",
+      "origin": "site"
+    }
+  ],
+  "keyPages": [
+    {
+      "title": "Home",
+      "detail": "https://oliveandfig.example/",
+      "source": "https://oliveandfig.example/",
+      "origin": "site"
+    },
+    {
+      "title": "About us",
+      "detail": "https://oliveandfig.example/about",
+      "source": "https://oliveandfig.example/about",
+      "origin": "site"
+    },
+    {
+      "title": "Menu",
+      "detail": "https://oliveandfig.example/menu",
+      "source": "https://oliveandfig.example/menu",
+      "origin": "site"
+    },
+    {
+      "title": "Contact",
+      "detail": "https://oliveandfig.example/contact",
+      "source": "https://oliveandfig.example/contact",
+      "origin": "site"
+    },
+    {
+      "title": "Book a table",
+      "detail": "https://oliveandfig.example/book",
+      "source": "https://oliveandfig.example/book",
+      "origin": "site"
+    },
+    {
+      "title": "Questions",
+      "detail": "https://oliveandfig.example/faq",
+      "source": "https://oliveandfig.example/faq",
+      "origin": "site"
+    }
+  ]
+}

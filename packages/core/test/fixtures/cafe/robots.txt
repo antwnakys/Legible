@@ -1,0 +1,10 @@
+# Olive & Fig
+User-agent: *
+Disallow: /staff/
+Disallow: /*?preview=
+
+User-agent: GPTBot
+User-agent: PerplexityBot
+Disallow: /
+
+Sitemap: https://oliveandfig.example/sitemap.xml

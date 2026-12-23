@@ -1,0 +1,25 @@
+{
+  "name": "legible",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build:cli": "npm run build -w legible-ai",
+    "build:ui": "npm run build -w legible-desktop",
+    "dev": "npm run dev -w legible-desktop",
+    "demo": "npm run demo -w legible-desktop",
+    "app": "npm run tauri -w legible-desktop -- dev",
+    "example": "npm run build:cli && node scripts/make-example.mjs",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

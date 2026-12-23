@@ -1,0 +1,19 @@
+{
+  "name": "legible-ai",
+  "version": "0.1.0",
+  "description": "Make your website easy for AI tools to read: health check, llms.txt, a plain facts page and a safe robots.txt merge.",
+  "license": "MIT",
+  "author": "Antonis Sigalas",
+  "type": "module",
+  "bin": { "legible-ai": "dist/legible.js" },
+  "files": ["dist", "README.md"],
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/antwnakys/Legible.git", "directory": "packages/cli" },
+  "homepage": "https://github.com/antwnakys/Legible",
+  "keywords": ["llms-txt", "robots-txt", "ai-crawlers", "ai-seo", "generative-engine-optimization"],
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --target=node20 --format=esm --minify-syntax --legal-comments=eof --outfile=dist/legible.js --banner:js=\"#!/usr/bin/env node\"",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": { "@legible/core": "*" }
+}

@@ -1,0 +1,92 @@
+Source: https://oliveandfig.example/
+
+# Good coffee, close to the water
+
+Olive & Fig is a small family café on the harbour. We bake every morning and roast our own coffee twice a week.
+
+Our corner table is perfect for families, remote workers and anyone who misses the last ferry.
+
+[Book a table](https://oliveandfig.example/book) or +1 555 010 0142
+
+---
+
+Source: https://oliveandfig.example/about
+
+# About us
+
+Two sisters opened Olive & Fig in 2016, in an old net loft.
+
+We deliver to offices across Port Alba and Eastquay on weekdays.
+
+---
+
+Source: https://oliveandfig.example/menu
+
+# Menu
+
+## Coffee
+
+- Flat white – $3.80
+- Filter coffee – $3.20
+
+## Breakfast
+
+- Figs on toast with ricotta – $8.50
+- Harbour breakfast (eggs, beans, sourdough) – $11.00
+
+## Lunch
+
+- Soup of the day with bread – $7.50
+- Olive and feta tart – $9.00
+
+Children’s portions are $2 less.
+
+---
+
+Source: https://oliveandfig.example/contact
+
+# Find us
+
+12 Harbour Lane  
+Port Alba PA1 2FG  
+Tel: +1 555 010 0142
+
+- Monday | Closed
+- Tuesday to Friday | 07:30–16:00
+- Saturday and Sunday | 08:30–17:00
+
+Write to hello@oliveandfig.example
+
+---
+
+Source: https://oliveandfig.example/book
+
+# Book a table
+
+Tables for up to eight people. For larger groups, please call.
+
+---
+
+Source: https://oliveandfig.example/faq
+
+# Questions
+
+### Are dogs welcome?
+
+Yes, inside and out.
+
+### Do you have gluten-free options?
+
+Yes. The soup and the fig toast can both be made gluten-free.
+
+### Is there parking?
+
+There is a public car park behind the fish market, two minutes away.
+
+---
+
+Source: https://oliveandfig.example/privacy
+
+# Privacy
+
+We keep booking details for 30 days.
