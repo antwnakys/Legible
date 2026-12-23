@@ -1,172 +1,196 @@
-<img src="docs/images/icon.svg" width="72" alt="">
-
-# Legible
-
-**A free app that makes your website easy for AI tools like ChatGPT, Claude, Perplexity, Gemini and Copilot to read, without changing how it looks.**
-
-Type your address. Legible reads your site, shows what AI tools can and can't see, and gives you the files that help, with steps to add them. It's made for small businesses and freelancers. You don't need to be technical, and you don't need an account.
-
-<p>
-<a href="https://github.com/antwnakys/Legible/releases/latest/download/Legible-mac-apple-silicon.dmg"><img src="docs/images/download-mac-arm.svg" alt="Download for Mac with Apple Silicon"></a>
-<a href="https://github.com/antwnakys/Legible/releases/latest/download/Legible-mac-intel.dmg"><img src="docs/images/download-mac-intel.svg" alt="Download for Mac with Intel"></a>
-<a href="https://github.com/antwnakys/Legible/releases/latest/download/Legible-windows-setup.exe"><img src="docs/images/download-windows.svg" alt="Download for Windows"></a>
-<a href="https://github.com/antwnakys/Legible/releases/latest/download/Legible-linux.AppImage"><img src="docs/images/download-linux.svg" alt="Download for Linux"></a>
+<p align="center">
+  <img src="docs/images/hero.png" alt="Legible. Can AI tools read your website? Find out, and get the files that help. Your site looks exactly the same.">
 </p>
 
-Not sure which Mac you have? Click the Apple menu, then **About This Mac**. "Apple M1" or any other M number is Apple Silicon. [All downloads](https://github.com/antwnakys/Legible/releases) · [First time you open it](#opening-it-the-first-time)
+<p align="center">
+  <strong>A free app that makes your website easy for ChatGPT, Claude, Perplexity, Gemini and Copilot to read.</strong><br>
+  Made for small businesses and freelancers. No account, no tracking, no technical skills.
+</p>
 
-![The five steps of Legible, using a made-up café as the example](docs/images/demo.gif)
+<p align="center">
+  <a href="https://github.com/antwnakys/Legible/releases/latest/download/Legible-windows-setup.exe"><img src="docs/images/download-windows.svg" alt="Download for Windows"></a>
+  <a href="https://github.com/antwnakys/Legible/releases/latest/download/Legible-mac-apple-silicon.dmg"><img src="docs/images/download-mac-arm.svg" alt="Download for Mac with Apple Silicon"></a>
+  <a href="https://github.com/antwnakys/Legible/releases/latest/download/Legible-mac-intel.dmg"><img src="docs/images/download-mac-intel.svg" alt="Download for Mac with Intel"></a>
+  <a href="https://github.com/antwnakys/Legible/releases/latest/download/Legible-linux.AppImage"><img src="docs/images/download-linux.svg" alt="Download for Linux"></a>
+</p>
 
-## Why this matters
+<p align="center">
+  Your computer will show a warning the first time. <a href="#opening-it-the-first-time">Here's what to do</a>.
+</p>
 
-People now ask AI tools things like "is there a café near the harbour that opens on Sunday?" To answer from your site, the tool has to be able to read it. Often it can't:
+## People ask AI about businesses like yours
 
-- **It's blocked.** Many sites have a file called `robots.txt` that shuts AI crawlers out, sometimes added by a plugin without the owner knowing.
-- **The page looks empty.** Some sites only show their text after JavaScript runs, and many crawlers don't run it.
-- **The facts are scattered.** Hours in an image, prices in a PDF, the address in the footer.
+To answer from your website, an AI tool has to be able to read it. Sometimes it can't, and nobody tells the owner.
+
+![Before: the café's robots.txt blocks AI crawlers, so the tool gets nothing. After: a plain page says the café opens Saturday and Sunday from 08:30 to 17:00, and dogs are welcome.](docs/images/before-after.png)
+
+Three things can get in the way:
+
+- **A locked door.** A small file called `robots.txt` can shut AI tools out, sometimes without the owner knowing.
+- **A blank page.** Some sites only show their text after code runs, and many AI crawlers don't run it.
+- **Scattered facts.** Hours in the footer, prices on one page, the address on another.
 
 Legible checks for the first two, and fixes the third with one plain page of facts.
 
-## The five steps
+## See it work
 
-1. **Your website.** Type your address. Legible reads up to 50 pages, politely.
-2. **Health check.** A green, amber and red report in plain English.
-3. **Your facts.** A form filled in from your own site, showing which page each fact came from. You check it and fill the gaps. If you like, your own ChatGPT, Claude or Gemini API key can help.
-4. **Your files.** See every file before you download it, with a before and after of your `robots.txt`.
-5. **Install.** Steps for your platform, then **Check again** to see that it worked.
+![Legible reads a made-up café's website, shows a health check, fills in its facts, compares robots.txt before and after, and checks the site again](docs/images/demo.gif)
 
-<table>
-<tr>
-<td width="50%"><img src="docs/images/2-health.png" alt="Health check: 2 good, 3 to improve, 1 problem"></td>
-<td width="50%"><img src="docs/images/4-files.png" alt="Files: robots.txt before and after, side by side"></td>
-</tr>
-</table>
+1. **Type your website.** Legible reads it. It never changes it.
+2. **See your health check.** Green, amber and red, in plain English.
+3. **Check your facts.** They're filled in from your own site, and each one shows the page it came from.
+4. **Download your files.** Look at every one first, including a before and after of your `robots.txt`.
+5. **Add them to your site.** Follow the steps for your platform, then press **Check again**.
 
 ## What you get
 
-| File | What it's for |
-|---|---|
-| `/ai/index.html` and `/ai/index.md` | One plain page with your facts, and the same page as plain text |
-| `/llms.txt` | A short guide to your site, in the [llms.txt](https://llmstxt.org) format |
-| `/robots.txt` | Your current file with every rule kept, plus AI crawlers allowed. Crawlers you block now stay blocked unless you say otherwise |
-| `/llms-full.txt` and a text copy of each page | Optional |
-| One line for your page's `<head>` | Optional. Everything works without it |
-
-Here's part of the page it makes for a made-up café:
-
-```markdown
-# Olive & Fig
-
-## About
-A neighbourhood café by the harbour in Port Alba, serving breakfast, lunch and slow-roasted coffee.
-
-## Services and products
-- **Flat white**: $3.80
-- **Figs on toast with ricotta**: $8.50
-
-## Opening hours
-Monday: Closed
-Tuesday to Friday: 07:30–16:00
-Saturday and Sunday: 08:30–17:00
+```text
+your-website.com
+├── ai/
+│   ├── index.html    one plain page with all your facts
+│   └── index.md      the same page, as simple text
+├── llms.txt          a short guide to your site for AI tools
+└── robots.txt        your own file, every rule kept, AI tools welcome
 ```
 
-[See the whole example](examples/cafe)
+If you block an AI crawler today, it stays blocked unless you tick its name. Private areas stay private either way. You can also add a full text copy of every page.
 
-## Does it work with my website?
+**[See everything it made for the café →](examples/cafe/upload-to-your-site)**
 
-| Platform | What you can add |
-|---|---|
-| Your own hosting, Netlify, Vercel | Everything |
-| GitHub Pages | Everything, except `robots.txt` on addresses like `name.github.io/project` |
-| WordPress | Everything, through your web hosting. Without hosting access: a normal page, plus an SEO plugin |
-| WordPress.com | A normal page. The other files depend on your plan |
-| Wix, Webflow | `llms.txt`, `robots.txt`, and your facts as a normal page |
-| Squarespace | `llms.txt` (version 7.1), and your facts as a normal page. You can't edit `robots.txt`, only switch AI crawlers on or off |
-| Shopify | `llms.txt` through your theme, and your facts at `/pages/ai` |
+## Will it work with my website?
 
-Something else? [Tell us](https://github.com/antwnakys/Legible/issues/new?template=platform.yml).
+| Your site | Facts page | `llms.txt` | `robots.txt` |
+|---|:---:|:---:|:---:|
+| Your own hosting, Netlify, Vercel | ✅ | ✅ | ✅ |
+| WordPress, with hosting access | ✅ | ✅ | ✅ |
+| GitHub Pages | ✅ | ✅ | ✅ ¹ |
+| Wix, Webflow | ✅ ² | ✅ | ✅ |
+| Shopify | ✅ ² | ✅ | Not needed ³ |
+| Squarespace 7.1 | ✅ ² | ✅ | On/off setting ⁴ |
+| WordPress.com | ✅ ² | Depends on your plan | Depends on your plan |
 
-## The rules
+<sub>¹ Not on addresses like name.github.io/project. ² As a normal page in your site's own design. ³ Shopify looks after this file itself. ⁴ Squarespace only lets you switch AI crawlers on or off.</sub>
 
-- **It never changes your website.** Legible only reads it and gives you files.
-- **Same facts for AI tools and people.** No hidden text, no keyword stuffing, no showing AI tools something different. Search engines can penalise sites for that, and it's unfair to customers.
-- **Nothing is invented.** If your site doesn't say it, the field stays empty.
-- **No promises.** Nobody can make an AI tool recommend you. This makes your site easier to read correctly, and that's all.
-- **Private.** No account, no tracking, no analytics. Legible contacts your own website and, only if you choose, your own AI provider.
+The app works out which one you have and shows the right steps. Yours isn't here? [Tell us](https://github.com/antwnakys/Legible/issues/new?template=platform.yml).
+
+## What Legible will never do
+
+- **Change your website.** It reads your site and gives you files. You decide what to add.
+- **Make things up.** If your site doesn't say it, the field stays empty.
+- **Use tricks.** No hidden text, no stuffed keywords, nothing shown to AI tools that people can't see. Search engines can penalise sites for that.
+- **Promise you a recommendation.** Nobody can make an AI tool mention you. Legible makes sure it can read you correctly.
+- **Watch you.** No account and no analytics. It contacts your own website and, only if you choose, your own AI provider.
 
 ## Opening it the first time
 
-Legible is free, and the certificates that remove these warnings are not. So the first time, your computer will ask if you're sure. You only do this once.
+The certificates that remove these warnings cost money, and Legible is free. You only do this once.
 
-**Mac**
-1. Open the `.dmg` and drag Legible into Applications.
-2. Open Legible. When the warning appears, click **Done**.
-3. Go to **System Settings**, then **Privacy & Security**. Scroll down and click **Open Anyway** next to Legible.
-4. Confirm with your password or Touch ID.
+**Windows:** open the file. If you see "Windows protected your PC", click **More info**, then **Run anyway**.
+
+**Mac:** drag Legible into Applications and open it. Click **Done** on the warning, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
+
+**Linux:** right-click the file, open **Properties**, allow it to run as a program, then double-click it.
 
 <details>
-<summary>It says Legible "is damaged"?</summary>
+<summary><strong>Which Mac do I have?</strong></summary>
+<br>
 
-Some Macs show this for free apps, without an "Open Anyway" button. The file isn't broken. If you're comfortable with it, open the Terminal app, paste this line and press Return, then open Legible again:
+Click the Apple menu, then **About This Mac**. "Apple M1", or any other M number, means Apple Silicon. Otherwise, choose Intel.
+</details>
+
+<details>
+<summary><strong>My Mac says Legible "is damaged"</strong></summary>
+<br>
+
+The file isn't broken. Some Macs say this about free apps and don't offer **Open Anyway**. If you're comfortable with it, open the Terminal app, paste this line, press Return, and open Legible again:
 
 ```bash
 xattr -d -r com.apple.quarantine /Applications/Legible.app
 ```
 
-It removes the "downloaded from the internet" mark from Legible only. If you'd rather not, please [tell us](https://github.com/antwnakys/Legible/issues) which Mac you have.
+It removes the "downloaded from the internet" mark from Legible only. If you'd rather not, [tell us](https://github.com/antwnakys/Legible/issues/new/choose) which Mac you have.
 </details>
 
-**Windows**
-1. Open the `.exe`. If you see "Windows protected your PC", click **More info**.
-2. Click **Run anyway**.
+<details>
+<summary><strong>How do I know my download is the real one?</strong></summary>
+<br>
 
-**Linux**
-1. Right-click the `.AppImage`, open **Properties** and allow it to run as a program.
-2. Double-click it.
-
-To be sure your download is the real one, compare it with `SHA256SUMS.txt` on the [release page](https://github.com/antwnakys/Legible/releases/latest).
+Compare it with `SHA256SUMS.txt` on the [release page](https://github.com/antwnakys/Legible/releases/latest). Every download is built by GitHub from the code you see here.
+</details>
 
 ## Questions
 
-**Will this get me into ChatGPT's answers?**
-Nobody can promise that. It removes things that stop AI tools reading your site and gives them clear facts to read.
+<details>
+<summary><strong>Will this get me into ChatGPT's answers?</strong></summary>
+<br>
 
-**Do AI tools really read `llms.txt`?**
-Some may, and many don't yet. It's a young idea. The plain facts page and an open `robots.txt` don't depend on it.
+Nobody can promise that. It removes things that stop AI tools reading your site, and gives them clear facts to read.
+</details>
 
-**Should I let AI training crawlers in?**
-That's your choice. Legible shows which crawlers are used to answer questions and which collect pages for training, and never lifts a block without asking.
+<details>
+<summary><strong>Do AI tools really read llms.txt?</strong></summary>
+<br>
 
-**Do I need an API key?**
-No. It's an optional extra. If you add one, it's stored in your computer's keychain and sent only to the provider it belongs to. The provider may charge you.
+Some may, and many don't yet. It's a young idea that costs nothing to try. The facts page and an open `robots.txt` don't depend on it.
+</details>
 
-**My site is in another language.**
-Structured data works in any language. Reading facts from ordinary text works best in English and Greek. You can edit every field.
+<details>
+<summary><strong>Do I need an API key?</strong></summary>
+<br>
 
-**My prices changed. What now?**
+No. It's an optional extra that helps fill empty fields, using your own OpenAI, Anthropic or Gemini account. The key is stored in your computer's keychain and only sent to the provider it belongs to, who may charge you. Any answer that can't be backed up with a quote from your site is dropped.
+</details>
+
+<details>
+<summary><strong>Should I let AI training crawlers in?</strong></summary>
+<br>
+
+That's your choice. Legible shows which crawlers are used to answer questions and which collect pages for training, and it never lifts a block without asking.
+</details>
+
+<details>
+<summary><strong>Does it work in my language?</strong></summary>
+<br>
+
+Reading facts from ordinary text works best in English and Greek. Structured data (schema.org) works in any language, and you can edit every field.
+</details>
+
+<details>
+<summary><strong>My prices or hours changed. What now?</strong></summary>
+<br>
+
 Run Legible again and replace the files.
+</details>
 
-**How do I remove everything?**
-Delete the files you added, and put your old `robots.txt` back.
+<details>
+<summary><strong>How do I undo it?</strong></summary>
+<br>
+
+Delete the files you added and put your old `robots.txt` back.
+</details>
 
 ## For developers
 
-The same engine runs on the command line, with Node.js 20 or newer:
+There's a command-line version with the same engine. It isn't on npm yet, so run it from the code. You need Node.js 20 or newer.
 
 ```bash
-npx legible-ai mycafe.com
+git clone https://github.com/antwnakys/Legible.git && cd Legible && npm install && npm run build:cli
 ```
 
-It prints the health check and writes the files to `./legible-files`. Add `--check` to write nothing, `--json` for scripts, and `--help` for the rest.
+```bash
+node packages/cli/dist/legible.js mycafe.com
+```
 
-The core is TypeScript with one dependency for reading HTML and one for zips. The app is built with [Tauri](https://tauri.app). See [CONTRIBUTING.md](CONTRIBUTING.md).
+It prints the health check and writes the files to `./legible-files`. Add `--check` to write nothing, or `--help` for every option.
 
-To keep Legible off your site, add `User-agent: Legible` and `Disallow: /` to `robots.txt`.
+One TypeScript core does all the thinking, and [Tauri](https://tauri.app) wraps it as a desktop app. The [contributing guide](CONTRIBUTING.md) shows where everything is. To keep Legible off your own site, block `User-agent: Legible` in `robots.txt`.
 
-## Contributing
+## Help make it better
 
-Ideas, fixes and platform steps are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in the [changelog](CHANGELOG.md).
+You don't need to write code. Telling us that [a platform is missing](https://github.com/antwnakys/Legible/issues/new?template=platform.yml) or [something went wrong](https://github.com/antwnakys/Legible/issues/new?template=bug.yml) helps everyone who comes after you. If Legible was useful, a star helps other people find it.
 
-## License
+---
 
-[MIT](LICENSE). Made by Antonis Sigalas.
+<p align="center">
+  Made by <a href="https://github.com/antwnakys">Antonis Sigalas</a> · <a href="LICENSE">MIT license</a> · <a href="CHANGELOG.md">Changelog</a>
+</p>

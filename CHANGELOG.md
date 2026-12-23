@@ -2,7 +2,7 @@
 
 All notable changes to Legible. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-23
 
 The first version.
 
@@ -13,4 +13,4 @@ The first version.
 - Optional "Fill with AI" using your own OpenAI, Anthropic or Gemini key, kept in the system keychain. Answers that aren't backed by a quote from the site are dropped.
 - Files: `/ai/index.md`, `/ai/index.html`, `/llms.txt`, a merged `robots.txt` with a before/after view, and optional full-text copies.
 - Install steps for static hosting, GitHub Pages, Netlify, Vercel, WordPress, WordPress.com, Wix, Squarespace, Shopify and Webflow.
-- A command-line version, `npx legible-ai`.
+- A command-line version for developers.

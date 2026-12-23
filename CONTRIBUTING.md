@@ -29,6 +29,7 @@ npm run check
 | `npm run app` | The real desktop app |
 | `npm run build:cli` | The command-line version, in `packages/cli/dist` |
 | `npm run example` | Rebuilds `examples/cafe` |
+| `node scripts/images/screenshots.mjs`, `render.mjs`, `record.mjs` | Remake the README pictures. Run `npm run demo` in another terminal first; needs Playwright and ffmpeg |
 
 ## Where things are
 
