@@ -1,17 +1,31 @@
 name: Something isn't working
 description: A crash, a wrong fact, or a file that doesn't look right.
-labels: [bug]
+labels:
+- bug
 body:
-  - type: textarea
-    id: what
-    attributes: { label: What happened, and what did you expect? }
-    validations: { required: true }
-  - type: dropdown
-    id: system
-    attributes: { label: Your computer, options: [Mac (Apple Silicon), Mac (Intel), Windows, Linux, Command line] }
-    validations: { required: true }
-  - type: input
-    id: version
-    attributes: { label: Legible version, placeholder: 0.1.0 }
-  - type: markdown
-    attributes: { value: "**Please don't paste your API key here.** This page is public." }
+- type: textarea
+  id: what
+  attributes:
+    label: What happened, and what did you expect?
+  validations:
+    required: true
+- type: dropdown
+  id: system
+  attributes:
+    label: Your computer
+    options:
+    - Mac (Apple Silicon)
+    - Mac (Intel)
+    - Windows
+    - Linux
+    - Command line
+  validations:
+    required: true
+- type: input
+  id: version
+  attributes:
+    label: Legible version
+    placeholder: 0.1.0
+- type: markdown
+  attributes:
+    value: '**Please don''t paste your API key here.** This page is public.'

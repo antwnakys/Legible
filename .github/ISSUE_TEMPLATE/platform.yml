@@ -1,24 +1,38 @@
 name: My platform isn't supported
 description: Your website runs on something Legible doesn't know, or the install steps are wrong.
-title: "Platform: "
-labels: [platform]
+title: 'Platform: '
+labels:
+- platform
 body:
-  - type: input
-    id: platform
-    attributes: { label: What does your site run on?, placeholder: "For example: Ghost, Weebly, Jimdo, or a hosting company's site builder" }
-    validations: { required: true }
-  - type: dropdown
-    id: problem
-    attributes:
-      label: What went wrong?
-      options: [It isn't in the list, Legible guessed the wrong platform, The install steps didn't match what I see, Something else]
-    validations: { required: true }
-  - type: textarea
-    id: details
-    attributes: { label: What did you see?, description: Tell us which step you got stuck on. Screenshots help. }
-  - type: input
-    id: site
-    attributes: { label: Your website (optional), description: "This page is public, so only share it if you're happy for anyone to see it." }
-  - type: input
-    id: help
-    attributes: { label: "The platform's own help page about robots.txt or llms.txt, if you found one" }
+- type: input
+  id: platform
+  attributes:
+    label: What does your site run on?
+    placeholder: 'For example: Ghost, Weebly, Jimdo, or a hosting company''s site builder'
+  validations:
+    required: true
+- type: dropdown
+  id: problem
+  attributes:
+    label: What went wrong?
+    options:
+    - It isn't in the list
+    - Legible guessed the wrong platform
+    - The install steps didn't match what I see
+    - Something else
+  validations:
+    required: true
+- type: textarea
+  id: details
+  attributes:
+    label: What did you see?
+    description: Tell us which step you got stuck on. Screenshots help.
+- type: input
+  id: site
+  attributes:
+    label: Your website (optional)
+    description: This page is public, so only share it if you're happy for anyone to see it.
+- type: input
+  id: help
+  attributes:
+    label: The platform's own help page about robots.txt or llms.txt, if you found one
