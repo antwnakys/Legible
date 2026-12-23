@@ -2,11 +2,12 @@ import type { Backend } from './backend';
 
 const files = import.meta.glob('../../../packages/core/test/fixtures/cafe/**/*', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const HOST = 'oliveandfig.example';
-/** ?after in the address: the café has added its files, for the "Check again" screen. */
+/** Set by downloading the zip: from then on the café has added its files, for "Check again". */
 let installed = false;
 
 export const demo: Backend = {
-  delayMs: 60,
+  /** ?delay=400 slows the reading down, for recordings. */
+  delayMs: Number(new URLSearchParams(location.search).get('delay') ?? 60),
   async fetch(url) {
     const u = new URL(url);
     if (u.hostname !== HOST) throw new Error('offline');
